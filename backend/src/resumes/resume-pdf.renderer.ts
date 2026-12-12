@@ -123,12 +123,6 @@ export class ResumePdfRenderer implements OnModuleDestroy {
             const contact = resume.profile.contact;
             if (contact) {
                 doc.y += 2;
-                // Divider rule
-                doc.moveTo(leftMargin, doc.y)
-                    .lineTo(leftMargin + usableWidth, doc.y)
-                    .lineWidth(0.65)
-                    .stroke(primaryColor);
-                doc.y += 2.5;
 
                 const parts = [contact.phone, contact.email, contact.location?.display].filter((p): p is string =>
                     Boolean(p),
@@ -176,7 +170,13 @@ export class ResumePdfRenderer implements OnModuleDestroy {
                     }
                 });
 
-                doc.y = contactY + resume.rendering.typography.contact.fontSize * lineHeight + 1;
+                doc.y = contactY + resume.rendering.typography.contact.fontSize * lineHeight + 2;
+                // Divider rule
+                doc.moveTo(leftMargin, doc.y)
+                    .lineTo(leftMargin + usableWidth, doc.y)
+                    .lineWidth(0.65)
+                    .stroke(primaryColor);
+                doc.y += 2;
             }
 
             // --- Sections ---

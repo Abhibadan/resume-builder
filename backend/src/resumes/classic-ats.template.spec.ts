@@ -151,6 +151,8 @@ describe('resume validation and classic ATS template', () => {
         expect(html).toContain(
             '.education .date { font-size: 9.2pt; font-weight: 700; font-style: normal; text-align: right; }',
         );
+        expect(html).toContain('border-bottom: 0.65pt solid var(--primary);');
+        expect(html).not.toContain('border-top: 0.65pt solid var(--primary);');
     });
 
     it('renders sections reordered when section_order is provided', () => {

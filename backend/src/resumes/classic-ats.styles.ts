@@ -43,9 +43,9 @@ p, li { orphans: 2; widows: 2; white-space: pre-wrap; }
 h1 { font-family: var(--heading-font); ${textStyle(typography.name)} }
 .headline { font-family: var(--heading-font); ${textStyle(typography.headline)} }
 .contact {
-  border-top: 0.65pt solid var(--primary);
+  border-bottom: 0.65pt solid var(--primary);
   margin-top: 2pt;
-  padding-top: 2pt;
+  padding-bottom: 2pt;
   ${textStyle(typography.contact)}
 }
 section { margin-top: var(--section-gap); }
